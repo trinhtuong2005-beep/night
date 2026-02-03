@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Đèn Kéo Quân</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0c0;
+            margin-bottom: 30px;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-link {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            color: #f1f1f1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .portfolio-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lantern-section {
+            flex: 2;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ff9a9e;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 154, 158, 0.3);
+        }
+        
+        .portfolio-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .portfolio-item h3 {
+            color: #fad0c4;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .portfolio-item p {
+            color: #b0b0d0;
+            font-size: 0.95rem;
+        }
+        
+        .lantern-container {
+            perspective: 1000px;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .lantern {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .face {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backface-visibility: visible;
+        }
+        
+        .face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .face-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+        }
+        
+        /* Positioning the 6 faces of the lantern */
+        .face:nth-child(1) { transform: rotateY(0deg) translateZ(200px); }
+        .face:nth-child(2) { transform: rotateY(60deg) translateZ(200px); }
+        .face:nth-child(3) { transform: rotateY(120deg) translateZ(200px); }
+        .face:nth-child(4) { transform: rotateY(180deg) translateZ(200px); }
+        .face:nth-child(5) { transform: rotateY(240deg) translateZ(200px); }
+        .face:nth-child(6) { transform: rotateY(300deg) translateZ(200px); }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .instructions {
+            text-align: center;
+            color: #b0b0d0;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            max-width: 500px;
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            justify-content: center;
+        }
+        
+        .speed-control label {
+            color: #fad0c4;
+            font-weight: 600;
+        }
+        
+        #speedSlider {
+            width: 200px;
+            accent-color: #ff9a9e;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .lantern-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .face {
+                width: 230px;
+                height: 230px;
+            }
+            
+            .face:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }
+            .face:nth-child(2) { transform: rotateY(60deg) translateZ(160px); }
+            .face:nth-child(3) { transform: rotateY(120deg) translateZ(160px); }
+            .face:nth-child(4) { transform: rotateY(180deg) translateZ(160px); }
+            .face:nth-child(5) { transform: rotateY(240deg) translateZ(160px); }
+            .face:nth-child(6) { transform: rotateY(300deg) translateZ(160px); }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .lantern-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .face {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .face:nth-child(1) { transform: rotateY(0deg) translateZ(130px); }
+            .face:nth-child(2) { transform: rotateY(60deg) translateZ(130px); }
+            .face:nth-child(3) { transform: rotateY(120deg) translateZ(130px); }
+            .face:nth-child(4) { transform: rotateY(180deg) translateZ(130px); }
+            .face:nth-child(5) { transform: rotateY(240deg) translateZ(130px); }
+            .face:nth-child(6) { transform: rotateY(300deg) translateZ(130px); }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-star"></i> Portfolio của Tôi</h1>
+            <p class="subtitle">Chào mừng đến với bộ sưu tập các dự án sáng tạo của tôi</p>
+            
+            <nav>
+                <a href="#" class="nav-link active"><i class="fas fa-home"></i> Trang chủ</a>
+                <a href="#" class="nav-link"><i class="fas fa-user"></i> Giới thiệu</a>
+                <a href="#" class="nav-link"><i class="fas fa-briefcase"></i> Dự án</a>
+                <a href="#" class="nav-link"><i class="fas fa-envelope"></i> Liên hệ</a>
+                <a href="#lantern" class="nav-link"><i class="fas fa-sync-alt"></i> Đèn kéo quân</a>
+            </nav>
+        </header>
+        
+        <div class="content">
+            <section class="portfolio-section">
+                <h2><i class="fas fa-tasks"></i> Dự án gần đây</h2>
+                
+                <div class="portfolio-item">
+                    <h3>Website Thương mại điện tử</h3>
+                    <p>Thiết kế và phát triển website bán hàng với giao diện responsive và hệ thống quản lý sản phẩm.</p>
+                </div>
+                
+                <div class="portfolio-item">
+                    <h3>Ứng dụng Quản lý công việc</h3>
+                    <p>Xây dựng ứng dụng web giúp quản lý công việc và dự án với các tính năng chia sẻ và theo dõi tiến độ.</p>
+                </div>
+                
+                <div class="portfolio-item">
+                    <h3>Hệ thống đặt vé trực tuyến</h3>
+                    <p>Phát triển hệ thống đặt vé xem phim với tính năng chọn ghế, thanh toán và gửi vé qua email.</p>
+                </div>
+                
+                <div class="portfolio-item">
+                    <h3>Trang web Portfolio</h3>
+                    <p>Thiết kế và lập trình trang web portfolio cá nhân với hiệu ứng hình ảnh và giao diện tương tác.</p>
+                </div>
+                
+                <div class="portfolio-item">
+                    <h3>Đèn kéo quân tương tác</h3>
+                    <p>Tạo mô hình 3D đèn kéo quân với hiệu ứng quay và tương tác bằng chuột. <strong>(Đang xem)</strong></p>
+                </div>
+            </section>
+            
+            <section class="lantern-section" id="lantern">
+                <h2><i class="fas fa-sync-alt"></i> Đèn Kéo Quân</h2>
+                
+                <div class="instructions">
+                    <i class="fas fa-mouse-pointer"></i> Đưa chuột vào đèn để dừng quay, di chuột ra ngoài để đèn quay tiếp
+                </div>
+                
+                <div class="lantern-container">
+                    <div class="lantern" id="lantern">
+                        <!-- Các mặt của đèn sẽ được tạo bằng JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <div class="control-buttons">
+                        <button id="startBtn">
+                            <i class="fas fa-play"></i> Bắt đầu quay
+                        </button>
+                        <button id="stopBtn">
+                            <i class="fas fa-pause"></i> Dừng quay
+                        </button>
+                        <button id="reverseBtn">
+                            <i class="fas fa-retweet"></i> Đảo chiều quay
+                        </button>
+                    </div>
+                    
+                    <div class="speed-control">
+                        <label for="speedSlider"><i class="fas fa-tachometer-alt"></i> Tốc độ quay:</label>
+                        <input type="range" id="speedSlider" min="1" max="10" value="5">
+                        <span id="speedValue">5</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2023 Portfolio - Đèn Kéo Quân. Thiết kế bởi [Tên của bạn]</p>
+            <p>Dự án kết hợp bài tập 28 và 29: Portfolio và Đèn kéo quân tương tác</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dữ liệu hình ảnh cho 6 mặt của đèn kéo quân
+        const lanternImages = [
+            { 
+                url: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+                title: "Cảnh mùa xuân"
+            },
+            { 
+                url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1773&q=80",
+                title: "Phong cảnh biển"
+            },
+            { 
+                url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80",
+                title: "Rừng cây xanh"
+            },
+            { 
+                url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1874&q=80",
+                title: "Núi non hùng vĩ"
+            },
+            { 
+                url: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1776&q=80",
+                title: "Cánh đồng hoa"
+            },
+            { 
+                url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80",
+                title: "Phong cảnh núi tuyết"
+            }
+        ];
+        
+        // Khởi tạo biến
+        let lantern = document.getElementById('lantern');
+        let isRotating = true;
+        let rotationSpeed = 5; // Giá trị từ 1-10, tương ứng với tốc độ quay
+        let rotationDirection = 1; // 1: quay thuận, -1: quay ngược
+        let currentRotation = 0;
+        let rotationInterval;
+        
+        // Tạo 6 mặt của đèn kéo quân
+        function createLanternFaces() {
+            for (let i = 0; i < 6; i++) {
+                const face = document.createElement('div');
+                face.className = 'face';
+                
+                const img = document.createElement('img');
+                img.src = lanternImages[i].url;
+                img.alt = lanternImages[i].title;
+                
+                const faceContent = document.createElement('div');
+                faceContent.className = 'face-content';
+                faceContent.textContent = lanternImages[i].title;
+                
+                face.appendChild(img);
+                face.appendChild(faceContent);
+                lantern.appendChild(face);
+            }
+        }
+        
+        // Bắt đầu quay đèn
+        function startRotation() {
+            if (rotationInterval) {
+                clearInterval(rotationInterval);
+            }
+            
+            // Tính tốc độ quay dựa trên giá trị slider
+            const speed = 100 - (rotationSpeed * 9); // Chuyển đổi từ 1-10 thành 91-10ms
+            rotationInterval = setInterval(() => {
+                if (isRotating) {
+                    currentRotation += rotationDirection * (rotationSpeed / 2); // Tốc độ quay phụ thuộc vào giá trị slider
+                    lantern.style.transform = `rotateY(${currentRotation}deg)`;
+                }
+            }, speed);
+        }
+        
+        // Dừng quay đèn
+        function stopRotation() {
+            isRotating = false;
+        }
+        
+        // Bắt sự kiện khi trang web được tải
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tạo các mặt của đèn
+            createLanternFaces();
+            
+            // Bắt đầu quay đèn
+            startRotation();
+            
+            // Xử lý sự kiện khi di chuột vào đèn
+            lantern.addEventListener('mouseenter', function() {
+                stopRotation();
+            });
+            
+            // Xử lý sự kiện khi di chuột ra khỏi đèn
+            lantern.addEventListener('mouseleave', function() {
+                isRotating = true;
+            });
+            
+            // Xử lý nút bắt đầu quay
+            document.getElementById('startBtn').addEventListener('click', function() {
+                isRotating = true;
+            });
+            
+            // Xử lý nút dừng quay
+            document.getElementById('stopBtn').addEventListener('click', function() {
+                stopRotation();
+            });
+            
+            // Xử lý nút đảo chiều quay
+            document.getElementById('reverseBtn').addEventListener('click', function() {
+                rotationDirection *= -1;
+            });
+            
+            // Xử lý thanh trượt tốc độ
+            const speedSlider = document.getElementById('speedSlider');
+            const speedValue = document.getElementById('speedValue');
+            
+            speedSlider.addEventListener('input', function() {
+                rotationSpeed = parseInt(this.value);
+                speedValue.textContent = rotationSpeed;
+                startRotation(); // Khởi động lại với tốc độ mới
+            });
+            
+            // Thêm hiệu ứng cho các liên kết điều hướng
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Ngăn chặn hành vi mặc định nếu là liên kết nội bộ
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                    }
+                    
+                    // Xóa lớp active khỏi tất cả các liên kết
+                    document.querySelectorAll('.nav-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Thêm lớp active cho liên kết được nhấp
+                    this.classList.add('active');
+                    
+                    // Cuộn đến phần đèn kéo quân nếu nhấp vào liên kết đó
+                    if (this.getAttribute('href') === '#lantern') {
+                        document.getElementById('lantern').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
